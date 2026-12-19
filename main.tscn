@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dmjb18mpfec0r"]
+
+[ext_resource type="Script" uid="uid://bns55sw001lqb" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://0aeuqh0hxxfo" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dh716xvngud4y" path="res://enemy.tscn" id="3_1bvp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(0.22745098, 0.49019608, 0.17254902, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_0xm2m")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f6ft7"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6ft7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xxx0c"]
+size = Vector3(1.5, 1.5, 2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_82ui8"]
+
+[sub_resource type="Sky" id="Sky_xxx0c"]
+sky_material = SubResource("ProceduralSkyMaterial_82ui8")
+
+[sub_resource type="Environment" id="Environment_f6ft7"]
+background_mode = 2
+sky = SubResource("Sky_xxx0c")
+ambient_light_source = 3
+
+[node name="main" type="Node3D" unique_id=985523786]
+script = ExtResource("1_h2yge")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=706669279]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=160426824]
+mesh = SubResource("PlaneMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2072319328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_f6ft7")
+debug_color = Color(0.28659344, 0.5937705, 0.59503216, 0.41960785)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="StaticBody3D" unique_id=783461791]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 0, 0)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2137332882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1324156661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_f6ft7")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=60573689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=2110223391]
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head" unique_id=1811197924]
+target_position = Vector3(0, 0, -50)
+
+[node name="MeleeArea" type="Area3D" parent="Player/Head" unique_id=284529273]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Head/MeleeArea" unique_id=73421240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+shape = SubResource("BoxShape3D_xxx0c")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1936180408]
+environment = SubResource("Environment_f6ft7")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1434484514]
+
+[node name="Label" type="Label" parent="HUD" unique_id=1956887938]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 28
+
+[node name="Enemy" parent="." unique_id=432059106 instance=ExtResource("3_1bvp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -12)
